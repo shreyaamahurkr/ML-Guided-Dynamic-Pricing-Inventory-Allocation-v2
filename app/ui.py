@@ -77,7 +77,7 @@ def template_download() -> None:
         st.markdown(
             "Required: **date**, **store**, **product**, **units_sold**, **price**. "
             "Optional: **promotion**, **stock**, **unit_cost**. "
-            "One row per storeâ€“productâ€“day is ideal; transaction-level rows are aggregated automatically."
+            "One row per store–product–day is ideal; transaction-level rows are aggregated automatically."
         )
         st.download_button(
             "Download template CSV",
@@ -91,14 +91,14 @@ def show_quality_report(audit: dict) -> None:
     st.subheader("Data quality checks")
     cols = st.columns(4)
     cols[0].metric("Rows", f"{audit['rows']:,}")
-    cols[1].metric("Storeâ€“product series", f"{audit['series']:,}")
+    cols[1].metric("Store–product series", f"{audit['series']:,}")
     cols[2].metric("Duplicate keys", audit["duplicate_keys"])
     cols[3].metric("Null cells", audit["null_cells"])
     st.caption(
-        f"Date range: {audit['date_min']} â†’ {audit['date_max']} "
-        f"({audit['unique_dates']} distinct dates) Â· "
-        f"Stores: {audit['stores']} Â· Products: {audit['products']} Â· "
-        f"Mean units: {audit['units_mean']:.3f} Â· Zero-sale rows: {audit['units_zero_pct']:.1%}"
+        f"Date range: {audit['date_min']} → {audit['date_max']} "
+        f"({audit['unique_dates']} distinct dates) · "
+        f"Stores: {audit['stores']} · Products: {audit['products']} · "
+        f"Mean units: {audit['units_mean']:.3f} · Zero-sale rows: {audit['units_zero_pct']:.1%}"
     )
     if audit["duplicate_keys"] > 0 or audit["bad_dates"] > 0 or audit["units_negative_rows"] > 0:
         st.warning(

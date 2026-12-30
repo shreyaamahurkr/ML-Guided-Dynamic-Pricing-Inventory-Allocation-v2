@@ -146,9 +146,11 @@ Tests cover official checksum verification, determinism of data preparation, sch
 
 ## Deployment
 
-**Live app:** _pending Streamlit Community Cloud deployment_ — will be added here after deployment verification.
+**Live app:** [https://ml-guided-dynamic-pricing-v2.streamlit.app](https://ml-guided-dynamic-pricing-v2.streamlit.app) (Streamlit Community Cloud, deployed from `main`, entry point `app/streamlit_app.py`, Python 3.14, `requirements.txt`).
 
-Deploy target: Streamlit Community Cloud from the public GitHub repository, entry point `app/streamlit_app.py`, Python 3.11, `requirements.txt`. Resource checks performed locally: CPU-only training on the 8,640-row demo completes in seconds; the demo bundle is 0.71 MB; uploads are capped at 25 MB / 200,000 rows and kept per-session.
+**GitHub repository:** [https://github.com/shreyaamahurkr/ML-Guided-Dynamic-Pricing-Inventory-Allocation-v2](https://github.com/shreyaamahurkr/ML-Guided-Dynamic-Pricing-Inventory-Allocation-v2)
+
+Resource checks performed locally and on Cloud: CPU-only training on the 8,640-row demo completes in seconds; the demo bundle is 0.71 MB; tracked repository size is ~1.96 MB; uploads are capped at 25 MB / 200,000 rows and kept per-session.
 
 ## Limitations
 

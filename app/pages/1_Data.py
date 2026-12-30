@@ -22,13 +22,13 @@ choice = source_selector()
 st.title("Data")
 st.markdown(
     "Pick the built-in demo sample or upload your own retail history. Uploaded files stay "
-    "in this session's memory only â€” they are never saved to disk or shared."
+    "in this session's memory only — they are never saved to disk or shared."
 )
 
 if choice == "Demo data":
     st.subheader("Demo data (FreshRetailNet-50K derived, CC BY 4.0)")
     st.markdown(
-        "8,640 rows Â· 96 complete storeâ€“product series Ã— 90 days Â· 12 stores Â· 8 products. "
+        "8,640 rows · 96 complete store–product series × 90 days · 12 stores · 8 products. "
         "Real normalized sales, discounts, stockout hours and weather; "
         "`unit_cost_synthetic` is explicitly synthetic."
     )
@@ -69,7 +69,7 @@ else:
         clear_model_results()
 
     raw = st.session_state["raw_df"]
-    st.caption(f"Loaded `{uploaded.name}`: {len(raw):,} rows Ã— {raw.shape[1]} columns")
+    st.caption(f"Loaded `{uploaded.name}`: {len(raw):,} rows × {raw.shape[1]} columns")
     with st.expander("Preview first 5 rows"):
         st.dataframe(raw.head(), width="stretch")
 
@@ -78,7 +78,7 @@ else:
     st.subheader("Column mapping")
     st.markdown(
         "Match your columns to the fields the model needs. Price can be an absolute shelf price "
-        "(it is normalized to a price index per storeâ€“product); dates must be parseable."
+        "(it is normalized to a price index per store–product); dates must be parseable."
     )
     default_mapping = suggest_mapping(raw.columns)
     fields = [
@@ -107,7 +107,7 @@ else:
             st.session_state["notes"] = notes
             st.session_state["mapping"] = mapping
             clear_model_results()
-            st.success(f"Prepared {len(panel):,} storeâ€“productâ€“day rows via {notes['source_format']}.")
+            st.success(f"Prepared {len(panel):,} store–product–day rows via {notes['source_format']}.")
         except Exception as exc:  # noqa: BLE001 - surfaced to the user
             st.error(f"Could not prepare data: {exc}")
             st.stop()
@@ -128,9 +128,9 @@ audit = audit_frame(
 )
 show_quality_report(audit)
 st.caption(
-    f"Full-day stockout / censored rows: {panel['censored'].mean():.1%} Â· "
-    f"Invalid or missing prices: {panel['effective_price'].isna().mean():.1%} Â· "
-    f"Price index range: {panel['effective_price'].min():.3f}â€“{panel['effective_price'].max():.3f}"
+    f"Full-day stockout / censored rows: {panel['censored'].mean():.1%} · "
+    f"Invalid or missing prices: {panel['effective_price'].isna().mean():.1%} · "
+    f"Price index range: {panel['effective_price'].min():.3f}–{panel['effective_price'].max():.3f}"
 )
 if st.session_state.get("active_source_kind") == "Demo data":
     st.caption(

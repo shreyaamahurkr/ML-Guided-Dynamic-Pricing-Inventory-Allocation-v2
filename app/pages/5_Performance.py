@@ -34,7 +34,7 @@ summary = (
     .reset_index()
 )
 st.dataframe(summary.round(4), width="stretch", hide_index=True)
-st.caption("WAPE = weighted absolute percentage error; bias = mean(forecast âˆ’ actual). Lower WAPE/RMSE is better.")
+st.caption("WAPE = weighted absolute percentage error; bias = mean(forecast − actual). Lower WAPE/RMSE is better.")
 
 st.subheader("Per-fold details")
 st.dataframe(bt.round(4), width="stretch", hide_index=True)
@@ -63,7 +63,7 @@ if BENCHMARK_METRICS.exists():
     with st.expander("Local ~1M-row benchmark results (not committed to GitHub)"):
         bm = json.loads(BENCHMARK_METRICS.read_text(encoding="utf-8"))
         st.caption(
-            f"{bm['rows']:,} rows Â· {bm['series']:,} complete series Â· "
+            f"{bm['rows']:,} rows · {bm['series']:,} complete series · "
             f"elasticity {bm['elasticity']['elasticity']:.3f} "
             f"(95% CI {bm['elasticity']['ci95_low']:.3f} to {bm['elasticity']['ci95_high']:.3f})"
         )

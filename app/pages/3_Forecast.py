@@ -17,7 +17,7 @@ init_state()
 source_selector()
 st.title("Forecast")
 st.markdown(
-    "Generate storeâ€“product demand forecasts for the next days with **P10 / P50 / P90** "
+    "Generate store–product demand forecasts for the next days with **P10 / P50 / P90** "
     "quantiles. Quantile forecasts feed the low / medium / high demand scenarios in **Optimize**. "
     "Forecasts are generated recursively: each predicted day becomes the lag history for the next."
 )
@@ -69,7 +69,7 @@ if st.button("Generate forecast", type="primary"):
             "planned_promo": planned_promo,
         }
         st.session_state["opt_info"] = None
-        st.success(f"Generated {len(fc):,} storeâ€“productâ€“day forecast rows.")
+        st.success(f"Generated {len(fc):,} store–product–day forecast rows.")
     except Exception as exc:  # noqa: BLE001
         st.error(f"Forecast failed: {exc}")
 
@@ -80,8 +80,8 @@ if fc is None:
 
 st.subheader("Forecast summary")
 st.caption(
-    f"Horizon: {fc['dt'].min().date()} â†’ {fc['dt'].max().date()} Â· "
-    f"{fc['store_id'].nunique()} stores Â· {fc['product_id'].nunique()} products Â· "
+    f"Horizon: {fc['dt'].min().date()} → {fc['dt'].max().date()} · "
+    f"{fc['store_id'].nunique()} stores · {fc['product_id'].nunique()} products · "
     "P10 = low, P50 = medium, P90 = high demand scenario"
 )
 daily = fc.groupby("dt", as_index=False)[["p10", "p50", "p90"]].sum()

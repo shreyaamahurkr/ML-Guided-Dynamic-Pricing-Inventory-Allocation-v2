@@ -58,13 +58,13 @@ with col2:
         "high": st.number_input("High demand weight", 0.0, 1.0, 0.25, 0.05),
     }
     warehouse_multiplier = st.number_input(
-        "Synthetic warehouse stock (Ã— total P50 demand)", 0.1, 3.0, 1.10, 0.1
+        "Synthetic warehouse stock (× total P50 demand)", 0.1, 3.0, 1.10, 0.1
     )
     capacity_multiplier = st.number_input(
-        "Synthetic store capacity (Ã— store P90 demand)", 0.5, 4.0, 1.50, 0.1
+        "Synthetic store capacity (× store P90 demand)", 0.5, 4.0, 1.50, 0.1
     )
     salvage_ratio = st.number_input(
-        "Synthetic salvage value (Ã— unit cost)", 0.0, 1.0, 0.40, 0.05
+        "Synthetic salvage value (× unit cost)", 0.0, 1.0, 0.40, 0.05
     )
 
 if st.button("Run MILP optimizer", type="primary"):
@@ -120,10 +120,10 @@ c2.metric("vs reference-price fixed plan", f"{info['expected_profit_lift_vs_refe
 c3.metric("vs best uniform fixed price", f"{info['expected_profit_lift_vs_best_fixed_price']:+.2f}")
 c4.metric("Stock used / available", f"{info['warehouse_stock_used']:.1f} / {info['warehouse_stock']:.1f}")
 st.caption(
-    f"Status: {info['status']} ({info['solver_backend']}, {info['solve_time_seconds']:.3f}s) Â· "
-    f"Mean price index: {info['mean_price']:.3f} Â· "
-    f"Expected service level: {info['expected_service_level']:.1%} Â· "
-    f"Reference baseline profit: {info['reference_price_baseline']['objective']:.2f} Â· "
+    f"Status: {info['status']} ({info['solver_backend']}, {info['solve_time_seconds']:.3f}s) · "
+    f"Mean price index: {info['mean_price']:.3f} · "
+    f"Expected service level: {info['expected_service_level']:.1%} · "
+    f"Reference baseline profit: {info['reference_price_baseline']['objective']:.2f} · "
     f"Best fixed-price baseline profit: {info['best_fixed_price_baseline']['objective']:.2f}"
 )
 

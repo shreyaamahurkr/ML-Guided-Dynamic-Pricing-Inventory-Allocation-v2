@@ -29,7 +29,7 @@ synthetic_warning()
 panel = require_panel()
 
 st.caption(
-    f"Session data: {len(panel):,} rows Â· {panel['dt'].min().date()} to {panel['dt'].max().date()} Â· "
+    f"Session data: {len(panel):,} rows · {panel['dt'].min().date()} to {panel['dt'].max().date()} · "
     f"{panel['censored'].mean():.1%} stockout-censored rows excluded from training targets"
 )
 
@@ -85,7 +85,7 @@ if bundle is None:
 elasticity = st.session_state.get("elasticity") or bundle.elasticity
 st.subheader("Estimated price elasticity")
 m1, m2, m3 = st.columns(3)
-m1.metric("Elasticity (logâ€“log)", f"{elasticity['elasticity']:.3f}")
+m1.metric("Elasticity (log–log)", f"{elasticity['elasticity']:.3f}")
 m2.metric("95% CI low", f"{elasticity['ci95_low']:.3f}")
 m3.metric("95% CI high", f"{elasticity['ci95_high']:.3f}")
 st.caption(
@@ -106,7 +106,7 @@ c3.metric("Bias", f"{test_m['bias']:+.3f}")
 c4.metric("Naive WAPE", f"{naive_m['wape']:.3f}")
 st.caption(
     f"Train/validation end: {bundle.train_end} / {bundle.val_end}; test end: {bundle.test_end}. "
-    "Lower WAPE and RMSE are better; bias is mean(forecast âˆ’ actual)."
+    "Lower WAPE and RMSE are better; bias is mean(forecast − actual)."
 )
 
 st.subheader("Rolling-origin backtest (mean across expanding time folds)")
