@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import streamlit as st
 
-from app.state import MAX_UPLOAD_MB, MAX_UPLOAD_ROWS, init_state
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from app.state import MAX_UPLOAD_MB, MAX_UPLOAD_ROWS, init_state  # noqa: E402
 from app.ui import source_selector
 
 st.set_page_config(
