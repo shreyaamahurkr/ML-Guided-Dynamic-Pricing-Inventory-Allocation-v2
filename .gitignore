@@ -1,0 +1,39 @@
+# Data: only the tiny derived demo sample is tracked.
+data/*
+!data/demo/
+!data/.gitkeep
+
+# Local model artifacts and reports; only small demo artifacts are tracked.
+artifacts/*
+!artifacts/models/.gitkeep
+!artifacts/models/demo_bundle.joblib
+!artifacts/reports/.gitkeep
+!artifacts/reports/phase1_audit.json
+!artifacts/reports/phase2_metrics.json
+!artifacts/reports/phase2_actual_vs_forecast.png
+!artifacts/reports/phase3_results.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+kaggle.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
