@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "dataset": "FreshRetailNet-50K",
+  "source_revision": "c374e85975c82816c495acfa904cc55ab14a47d3",
+  "license": "CC-BY-4.0",
+  "benchmark": {
+    "train_rows": 999990,
+    "eval_rows": 77777,
+    "train_csv_bytes": 80845937,
+    "train_parquet_bytes": 16047311,
+    "audit": {
+      "rows": 999990,
+      "columns": 20,
+      "null_cells": 0,
+      "bad_dates": 0,
+      "duplicate_keys": 0,
+      "date_min": "2024-03-28",
+      "date_max": "2024-06-25",
+      "unique_dates": 90,
+      "stores": 894,
+      "products": 116,
+      "series": 11111,
+      "units_min": 0.0,
+      "units_max": 44.9,
+      "units_mean": 1.4223321983219832,
+      "units_zero_pct": 0.025312253122531225,
+      "units_negative_rows": 0,
+      "series_length_distribution": {
+        "90": 11111
+      },
+      "discount_min": 0.0,
+      "discount_max": 1.0,
+      "discount_lt1_pct": 0.8546255462554626,
+      "discount_invalid_rows": 12681,
+      "stockout_row_pct": 0.5077790777907779,
+      "full_day_stockout_pct": 0.022240222402224022
+    }
+  },
+  "notes": [
+    "Synthetic fields: unit_cost_synthetic (demo), base_price_index, warehouse stock and capacity in planning config.",
+    "Real observed sales are censored by stockouts; profit and policy gains are simulated/expected."
+  ]
+}

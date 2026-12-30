@@ -5,6 +5,10 @@ data/*
 
 # Local model artifacts and reports; only small demo artifacts are tracked.
 artifacts/*
+!artifacts/models/
+!artifacts/reports/
+artifacts/models/*
+artifacts/reports/*
 !artifacts/models/.gitkeep
 !artifacts/models/demo_bundle.joblib
 !artifacts/reports/.gitkeep

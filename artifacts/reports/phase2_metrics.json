@@ -1,0 +1,187 @@
+{
+  "source": "FreshRetailNet-50K",
+  "rows": 8640,
+  "censored_excluded": 69,
+  "elasticity": {
+    "elasticity": -0.9032960610547625,
+    "std_error": 0.06065022336557262,
+    "ci95_low": -1.0221683145055944,
+    "ci95_high": -0.7844238076039305,
+    "r2_within": 0.12974635298929937,
+    "n_rows_used": 8571,
+    "n_entities_used": 96,
+    "n_dates_used": 90,
+    "n_censored_excluded": 69,
+    "n_invalid_price_excluded": 0,
+    "n_total": 8640,
+    "method": "two-way fixed-effects log-log OLS, cluster-robust SE by store-product",
+    "controls": [
+      "activity_flag",
+      "holiday_flag",
+      "stockout_hours",
+      "precpt",
+      "avg_temperature",
+      "avg_humidity",
+      "avg_wind_level",
+      "dow_1",
+      "dow_2",
+      "dow_3",
+      "dow_4",
+      "dow_5",
+      "dow_6"
+    ],
+    "note": "Elasticity is an association on uncensored sales, not a causal estimate; promotions/seasonality/weather are controlled for but unobserved price endogeneity may remain."
+  },
+  "test_metrics": {
+    "lightgbm_test_uncensored": {
+      "wape": 0.49375313094398826,
+      "rmse": 1.3445926506804262,
+      "bias": -0.18063823604181364,
+      "mae": 0.8914286446168996,
+      "n": 1245
+    },
+    "seasonal_naive_test_uncensored": {
+      "wape": 0.4774262147757304,
+      "rmse": 1.413460278833246,
+      "bias": -0.3946104417670682,
+      "mae": 0.8619518072289157,
+      "n": 1245
+    },
+    "lightgbm_test_all_rows": {
+      "wape": 0.49375646116788013,
+      "rmse": 1.3431213740121355,
+      "bias": -0.1786782252891901,
+      "mae": 0.8893709129148434,
+      "n": 1248
+    },
+    "backtest_means": {
+      "lightgbm": {
+        "wape": 0.31391,
+        "rmse": 1.17692,
+        "bias": -0.24104,
+        "mae": 0.59354
+      },
+      "linear": {
+        "wape": 0.40367,
+        "rmse": 1.46309,
+        "bias": -0.46615,
+        "mae": 0.76288
+      },
+      "seasonal_naive": {
+        "wape": 0.62183,
+        "rmse": 2.13033,
+        "bias": -0.83153,
+        "mae": 1.17499
+      }
+    }
+  },
+  "shap_top10": [
+    {
+      "feature": "series_mean_sales",
+      "mean_abs_shap": 0.7680075447474999
+    },
+    {
+      "feature": "dow",
+      "mean_abs_shap": 0.10036729130184253
+    },
+    {
+      "feature": "product_code",
+      "mean_abs_shap": 0.06251255118638405
+    },
+    {
+      "feature": "sales_roll_mean_28",
+      "mean_abs_shap": 0.039793338631143
+    },
+    {
+      "feature": "store_code",
+      "mean_abs_shap": 0.038852354754810484
+    },
+    {
+      "feature": "sales_roll_std_14",
+      "mean_abs_shap": 0.03760656508992814
+    },
+    {
+      "feature": "avg_humidity",
+      "mean_abs_shap": 0.03595375457174831
+    },
+    {
+      "feature": "sales_roll_max_14",
+      "mean_abs_shap": 0.03332195836063103
+    },
+    {
+      "feature": "effective_price",
+      "mean_abs_shap": 0.03321120396309709
+    },
+    {
+      "feature": "stockout_hours",
+      "mean_abs_shap": 0.03221889446977726
+    }
+  ],
+  "actual_vs_forecast": [
+    {
+      "dt": "2024-06-13",
+      "sale_amount": 1.4514583333333333,
+      "forecast": 1.4643091091580909
+    },
+    {
+      "dt": "2024-06-14",
+      "sale_amount": 1.612421052631579,
+      "forecast": 1.503295088615004
+    },
+    {
+      "dt": "2024-06-15",
+      "sale_amount": 2.2485416666666667,
+      "forecast": 1.5757660551229717
+    },
+    {
+      "dt": "2024-06-16",
+      "sale_amount": 2.1842105263157894,
+      "forecast": 1.7743328063884056
+    },
+    {
+      "dt": "2024-06-17",
+      "sale_amount": 1.4916666666666665,
+      "forecast": 1.6762006978036679
+    },
+    {
+      "dt": "2024-06-18",
+      "sale_amount": 1.6580208333333333,
+      "forecast": 1.648329522268974
+    },
+    {
+      "dt": "2024-06-19",
+      "sale_amount": 1.6672916666666666,
+      "forecast": 1.6432192693324306
+    },
+    {
+      "dt": "2024-06-20",
+      "sale_amount": 1.7562499999999999,
+      "forecast": 1.544085872647794
+    },
+    {
+      "dt": "2024-06-21",
+      "sale_amount": 1.8171875,
+      "forecast": 1.5013442994882185
+    },
+    {
+      "dt": "2024-06-22",
+      "sale_amount": 2.19375,
+      "forecast": 1.5758253916751637
+    },
+    {
+      "dt": "2024-06-23",
+      "sale_amount": 2.1083333333333334,
+      "forecast": 1.8317413976529735
+    },
+    {
+      "dt": "2024-06-24",
+      "sale_amount": 1.5743157894736843,
+      "forecast": 1.765332616240949
+    },
+    {
+      "dt": "2024-06-25",
+      "sale_amount": 1.7064583333333332,
+      "forecast": 1.6200549219302138
+    }
+  ]
+}

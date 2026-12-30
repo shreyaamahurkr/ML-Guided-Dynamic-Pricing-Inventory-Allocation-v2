@@ -1,0 +1,123 @@
+{
+  "product_id": "215",
+  "stores": 12,
+  "horizon_days": 7,
+  "elasticity": -0.9032960610547625,
+  "warehouse_stock": 307.3854607963585,
+  "info": {
+    "status": "OPTIMAL",
+    "objective": 98.66500654658431,
+    "solver_backend": "CBC",
+    "solve_time_seconds": 0.0062,
+    "warehouse_stock_used": 307.38546079635853,
+    "warehouse_stock": 307.3854607963585,
+    "stores": 12,
+    "mean_price": 1.0900999999999998,
+    "expected_service_level": 0.7701612778487317,
+    "reference_price_baseline": {
+      "status": "OK",
+      "objective": 74.06244997780499,
+      "price": 0.991,
+      "stock_used": 307.38546079635853,
+      "expected_sales": 251.11177432217158
+    },
+    "expected_profit_lift_vs_reference_price": 24.60255656877932,
+    "best_fixed_price_baseline": {
+      "status": "OK",
+      "objective": 98.66500654658432,
+      "price": 1.0901,
+      "stock_used": 307.38546079635853,
+      "expected_sales": 236.7363792790447
+    },
+    "expected_profit_lift_vs_best_fixed_price": -1.4210854715202004e-14,
+    "expected_profit_lift_pct": -1.4403135632988987e-14,
+    "synthetic_warning": "Warehouse stock, store capacity, salvage value and unit_cost_synthetic are assumptions, not observed data. Profit and lift are expected/simulated values."
+  },
+  "constraint_checks": {
+    "total_stock": true,
+    "store_capacity": true,
+    "nonnegative_allocation": true,
+    "price_bounds": true,
+    "min_margin": true,
+    "sales_le_demand_low": true,
+    "sales_le_allocation_low": true,
+    "sales_le_demand_medium": true,
+    "sales_le_allocation_medium": true,
+    "sales_le_demand_high": true,
+    "sales_le_allocation_high": true
+  },
+  "sensitivity": [
+    {
+      "variant": "warehouse_stock x0.3",
+      "expected_profit": 30.01619024676442,
+      "stock_used": 92.21563823890756,
+      "mean_price": 1.0900999999999998,
+      "service_level": 1.0,
+      "status": "OPTIMAL"
+    },
+    {
+      "variant": "warehouse_stock x0.7",
+      "expected_profit": 69.60334325491334,
+      "stock_used": 215.1698225574509,
+      "mean_price": 1.0900999999999998,
+      "service_level": 0.897302725172915,
+      "status": "OPTIMAL"
+    },
+    {
+      "variant": "warehouse_stock x1.0",
+      "expected_profit": 98.66500654658431,
+      "stock_used": 307.38546079635853,
+      "mean_price": 1.0900999999999998,
+      "service_level": 0.7701612778487317,
+      "status": "OPTIMAL"
+    },
+    {
+      "variant": "warehouse_stock x1.4",
+      "expected_profit": 136.53741400666848,
+      "stock_used": 430.3396451149018,
+      "mean_price": 1.0900999999999998,
+      "service_level": 0.5818036853770524,
+      "status": "OPTIMAL"
+    },
+    {
+      "variant": "elasticity x0.7",
+      "expected_profit": 98.74725278851975,
+      "stock_used": 307.3854607963585,
+      "mean_price": 1.0900999999999998,
+      "service_level": 0.7837709990208666,
+      "status": "OPTIMAL"
+    },
+    {
+      "variant": "elasticity x1.0",
+      "expected_profit": 98.66500654658431,
+      "stock_used": 307.38546079635853,
+      "mean_price": 1.0900999999999998,
+      "service_level": 0.7701612778487317,
+      "status": "OPTIMAL"
+    },
+    {
+      "variant": "elasticity x1.3",
+      "expected_profit": 98.5848573620429,
+      "stock_used": 307.3854607963584,
+      "mean_price": 1.0900999999999998,
+      "service_level": 0.7568985678681437,
+      "status": "OPTIMAL"
+    },
+    {
+      "variant": "salvage 0% of cost",
+      "expected_profit": 77.05769145532909,
+      "stock_used": 307.3854607963585,
+      "mean_price": 1.0900999999999998,
+      "service_level": 0.7701612778487319,
+      "status": "OPTIMAL"
+    },
+    {
+      "variant": "salvage 40% of cost",
+      "expected_profit": 98.66500654658431,
+      "stock_used": 307.38546079635853,
+      "mean_price": 1.0900999999999998,
+      "service_level": 0.7701612778487317,
+      "status": "OPTIMAL"
+    }
+  ]
+}
